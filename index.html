@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>読書と記憶の定着に関する実験</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+
+    <!-- 最初の説明 -->
+    <section id="homeScreen" class="screen active">
+      <h1>読書と記憶の定着に関する実験</h1>
+      <p>
+        これから2種類の文章を読んで、それぞれの内容についてテストを受けてもらいます。
+      </p>
+      <div class="info-box">
+        <h2>実験の流れ</h2>
+        <ol>
+          <li>1つ目の文章を2回読みます。</li>
+          <li>文章を読み終えたら、内容についてテストを受けます。</li>
+          <li>レバー操作の練習を行います。</li>
+          <li>2つ目の文章を2回読みます。</li>
+          <li>2つ目の文章についてもテストを受けます。</li>
+          <li>最後に2つのテスト結果を確認します。</li>
+        </ol>
+        <p>
+          文章を読むときは、内容をできるだけ覚えるようにしてください。
+          読み終わったと思ったら、画面のボタンを押して進んでください。
+        </p>
+        <p>
+          ※濃淡調整の文章では、1回目は普通に読み、2回目にレバーを操作します。
+        </p>
+      </div>
+      <p class="notice">PC画面を最大化してから開始してください。</p>
+      <button id="startButton" class="primary-button">実験を開始する</button>
+    </section>
+
+    <!-- 通常条件の説明 -->
+    <section id="normalIntroScreen" class="screen">
+      <h1>1つ目の文章</h1>
+      <p>
+        これから文章を2回読んでもらいます。
+        1回目を読み終えたら、ボタンを押して2回目に進んでください。
+      </p>
+      <p>2回目を読み終えたら、確認テストに進みます。</p>
+      <button id="startNormalButton" class="primary-button">文章を読む</button>
+    </section>
+
+    <!-- 読書画面 -->
+    <section id="readingScreen" class="screen">
+      <div class="reading-header">
+        <div>
+          <h1 id="readingTitle">文章を読んでください</h1>
+          <p id="readingCondition" class="sub-description"></p>
+        </div>
+        <div id="countdownArea" class="countdown" hidden></div>
+      </div>
+
+      <div class="reading-layout">
+        <article id="readingText" class="reading-text"></article>
+
+        <aside id="leverArea" class="lever-area" hidden>
+          <h2>文字の濃さ</h2>
+          <p class="lever-guide">レバーを上下に動かしてください。</p>
+
+          <div class="slider-labels">
+            <span>濃い</span>
+            <span>変更なし</span>
+            <span>薄い</span>
+          </div>
+
+          <input
+            type="range"
+            id="darknessSlider"
+            min="-1"
+            max="1"
+            step="1"
+            value="0"
+            aria-label="文字の濃さ"
+          >
+
+          <p id="leverStatus" class="lever-status">現在：変更なし</p>
+
+          <div class="color-examples">
+            <p class="example-dark">濃い文字</p>
+            <p class="example-normal">通常の文字</p>
+            <p class="example-light">薄い文字</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="reading-controls">
+        <button id="pauseButton" class="secondary-button" hidden>一時停止</button>
+        <button id="finishReadingButton" class="primary-button">
+          1回目を読み終える
+        </button>
+      </div>
+      <p id="readingMessage" class="notice"></p>
+    </section>
+
+    <!-- テスト画面 -->
+    <section id="testScreen" class="screen">
+      <h1 id="testTitle">確認テスト</h1>
+      <p>
+        文章の内容について、覚えている範囲で回答してください。
+      </p>
+      <form id="testForm">
+        <div id="questionsArea"></div>
+        <button type="submit" class="primary-button">回答を送信する</button>
+      </form>
+    </section>
+
+    <!-- 個別テスト結果 -->
+    <section id="testResultScreen" class="screen">
+      <h1 id="individualTitle">テスト結果</h1>
+      <div class="score-card">
+        <p>あなたの得点</p>
+        <p id="individualScore" class="score"></p>
+        <p id="individualPercentage" class="percentage"></p>
+        <p id="individualMessage"></p>
+      </div>
+
+      <h2>回答と模範解答</h2>
+      <div id="answerReview"></div>
+
+      <button id="nextStepButton" class="primary-button">
+        次へ進む
+      </button>
+    </section>
+
+    <!-- レバー練習画面 -->
+    <section id="practiceScreen" class="screen">
+      <h1>レバー操作の練習</h1>
+      <p>
+        これから本番と同じように、カーソルが文章の上を自動で移動します。
+        カーソルが通過する文字の濃さを、レバーで調整してください。
+      </p>
+
+      <div class="practice-layout">
+        <article id="practiceText" class="reading-text practice-text"></article>
+
+        <aside class="lever-area practice-lever">
+          <h2>文字の濃さ</h2>
+          <p class="lever-guide">レバーを上下に動かしてください。</p>
+
+          <div class="slider-labels">
+            <span>濃い</span>
+            <span>変更なし</span>
+            <span>薄い</span>
+          </div>
+
+          <input
+            type="range"
+            id="practiceSlider"
+            min="-1"
+            max="1"
+            step="1"
+            value="0"
+            aria-label="練習用の文字の濃さ"
+          >
+
+          <p id="practiceLeverStatus" class="lever-status">現在：変更なし</p>
+
+          <div class="color-examples">
+            <p class="example-dark">濃い文字</p>
+            <p class="example-normal">通常の文字</p>
+            <p class="example-light">薄い文字</p>
+          </div>
+        </aside>
+      </div>
+
+      <div id="practiceCountdown" class="countdown" hidden></div>
+      <p id="practiceMessage" class="notice">
+        練習を開始すると、10秒後にカーソルが動き始めます。
+      </p>
+
+      <div class="reading-controls">
+        <button id="practicePauseButton" class="secondary-button" hidden>
+          一時停止
+        </button>
+        <button id="startAdjustButton" class="primary-button" disabled>
+          練習を開始する
+        </button>
+      </div>
+    </section>
+
+    <!-- 最終結果 -->
+    <section id="resultScreen" class="screen">
+      <h1>実験結果</h1>
+      <p>2つの条件のテスト結果です。</p>
+
+      <div class="final-score-grid">
+        <div class="score-card">
+          <h2>通常条件</h2>
+          <p id="normalScore" class="score"></p>
+        </div>
+        <div class="score-card">
+          <h2>濃淡調整条件</h2>
+          <p id="adjustScore" class="score"></p>
+        </div>
+      </div>
+
+      <div class="comparison-box">
+        <h2>得点の比較</h2>
+        <p id="comparison"></p>
+      </div>
+
+      <button id="restartButton" class="primary-button">最初からやり直す</button>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
